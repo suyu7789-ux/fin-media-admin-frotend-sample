@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>敏感词管理 - FIN-MEDIA 后台</title>
+    <style>
+        :root {
+            --admin-bg: #f4f7fa;
+            --accent-blue: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: var(--admin-bg);
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        .word-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .word-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .word-tag {
+            border: 1px solid #e2e8f0;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            background: #f8fafc;
+        }
+
+        .word-tag span {
+            margin-left: 8px;
+            color: #ef4444;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<script src="admin-common.js"></script>
+
+<body>
+    <div id="admin-layout-container"></div>
+    <div class="main-content">
+        <h2>敏感词过滤库</h2>
+        <div class="word-card">
+            <div style="display:flex; gap:10px;">
+                <input type="text" placeholder="输入新的敏感词"
+                    style="width:300px; padding:10px; border:1px solid #e2e8f0; border-radius:4px;">
+                <button
+                    style="background:#1e293b; color:#fff; border:none; padding:10px 25px; border-radius:4px; cursor:pointer;">+
+                    添加</button>
+            </div>
+            <div class="word-cloud">
+                <div class="word-tag">内幕消息 <span>&times;</span></div>
+                <div class="word-tag">必涨 <span>&times;</span></div>
+                <div class="word-tag">加微信进群 <span>&times;</span></div>
+                <div class="word-tag">虚假财报 <span>&times;</span></div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

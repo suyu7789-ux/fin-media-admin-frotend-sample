@@ -1,28 +1,77 @@
 <div class="admin-sidebar"
-    style="width: 240px; background: #1e293b; height: 100vh; position: fixed; left: 0; top: 0; color: #fff;">
+    style="width: 240px; background: #1e293b; height: 100vh; position: fixed; left: 0; top: 0; color: #fff; overflow-y: auto;">
     <div
-        style="padding: 30px; font-size: 20px; font-weight: bold; color: #F59E0B; border-bottom: 1px solid rgba(255,255,255,0.1);">
-        FIN-ADMIN</div>
-    <ul style="list-style: none; margin-top: 20px;">
+        style="padding: 30px; font-size: 20px; font-weight: bold; color: #F59E0B; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 24px;">🚀</span> FIN-ADMIN
+    </div>
+
+    <ul style="list-style: none; padding: 10px 0;">
+        <li
+            style="padding: 15px 30px 5px 20px; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">
+            核心业务</li>
         <li class="admin-nav-item" data-page="admin-index.html" onclick="location.href='admin-index.html'"
-            style="padding: 15px 30px; cursor: pointer; font-size: 14px; opacity: 0.8;">📊 运行概览</li>
+            style="padding: 12px 30px; cursor: pointer; font-size: 14px; opacity: 0.8; display: flex; align-items: center; gap: 10px;">
+            📊 运行概览</li>
         <li class="admin-nav-item" data-page="admin-content.html" onclick="location.href='admin-content.html'"
-            style="padding: 15px 30px; cursor: pointer; font-size: 14px; opacity: 0.8;">📝 内容审核</li>
+            style="padding: 12px 30px; cursor: pointer; font-size: 14px; opacity: 0.8; display: flex; align-items: center; gap: 10px;">
+            📝 内容审核</li>
         <li class="admin-nav-item" data-page="admin-creator.html" onclick="location.href='admin-creator.html'"
-            style="padding: 15px 30px; cursor: pointer; font-size: 14px; opacity: 0.8;">💎 资质审批</li>
+            style="padding: 12px 30px; cursor: pointer; font-size: 14px; opacity: 0.8; display: flex; align-items: center; gap: 10px;">
+            💎 资质审批</li>
+
+        <li
+            style="padding: 20px 30px 5px 20px; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">
+            运营与推广</li>
+        <li class="admin-nav-item" data-page="admin-banners.html" onclick="location.href='admin-banners.html'"
+            style="padding: 12px 30px; cursor: pointer; font-size: 14px; opacity: 0.8; display: flex; align-items: center; gap: 10px;">
+            🖼️ 运营位管理</li>
+        <li class="admin-nav-item" data-page="admin-notifications.html"
+            onclick="location.href='admin-notifications.html'"
+            style="padding: 12px 30px; cursor: pointer; font-size: 14px; opacity: 0.8; display: flex; align-items: center; gap: 10px;">
+            🔔 消息推送</li>
+        <li class="admin-nav-item" data-page="admin-reports.html" onclick="location.href='admin-reports.html'"
+            style="padding: 12px 30px; cursor: pointer; font-size: 14px; opacity: 0.8; display: flex; align-items: center; gap: 10px;">
+            📈 深度报表</li>
+
+        <li
+            style="padding: 20px 30px 5px 20px; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">
+            用户与财务</li>
         <li class="admin-nav-item" data-page="admin-users.html" onclick="location.href='admin-users.html'"
-            style="padding: 15px 30px; cursor: pointer; font-size: 14px; opacity: 0.8;">👥 用户管理</li>
+            style="padding: 12px 30px; cursor: pointer; font-size: 14px; opacity: 0.8; display: flex; align-items: center; gap: 10px;">
+            👥 用户管理</li>
         <li class="admin-nav-item" data-page="admin-finance.html" onclick="location.href='admin-finance.html'"
-            style="padding: 15px 30px; cursor: pointer; font-size: 14px; opacity: 0.8;">💰 财务对账</li>
+            style="padding: 12px 30px; cursor: pointer; font-size: 14px; opacity: 0.8; display: flex; align-items: center; gap: 10px;">
+            💰 财务对账</li>
+
+        <li
+            style="padding: 20px 30px 5px 20px; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">
+            系统安全</li>
+        <li class="admin-nav-item" data-page="admin-sensitive.html" onclick="location.href='admin-sensitive.html'"
+            style="padding: 12px 30px; cursor: pointer; font-size: 14px; opacity: 0.8; display: flex; align-items: center; gap: 10px;">
+            🚫 敏感词库</li>
+        <li class="admin-nav-item" data-page="admin-roles.html" onclick="location.href='admin-roles.html'"
+            style="padding: 12px 30px; cursor: pointer; font-size: 14px; opacity: 0.8; display: flex; align-items: center; gap: 10px;">
+            🔑 权限角色</li>
         <li class="admin-nav-item" data-page="admin-settings.html" onclick="location.href='admin-settings.html'"
-            style="padding: 15px 30px; cursor: pointer; font-size: 14px; opacity: 0.8;">⚙️ 系统设置</li>
+            style="padding: 12px 30px; cursor: pointer; font-size: 14px; opacity: 0.8; display: flex; align-items: center; gap: 10px;">
+            ⚙️ 全局设置</li>
+
         <li onclick="location.href='index.html'"
-            style="padding: 15px 30px; cursor: pointer; font-size: 14px; color: #94a3b8; margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.1);">
+            style="padding: 15px 30px; cursor: pointer; font-size: 14px; color: #94a3b8; margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; gap: 10px;">
             ⬅ 返回前台</li>
     </ul>
 </div>
+
 <div class="admin-topbar"
-    style="margin-left: 240px; background: #fff; padding: 15px 30px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
-    <div style="font-weight: bold; color: #334155;" id="admin-page-title">管理后台</div>
-    <div style="font-size: 14px;">管理员: <span style="color: #3b82f6;">SuperAdmin</span></div>
+    style="margin-left: 240px; background: #fff; padding: 15px 30px; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 99;">
+    <div style="font-weight: bold; color: #334155; display: flex; align-items: center; gap: 8px;" id="admin-page-title">
+        <span style="color: #cbd5e1;">/</span> 管理控制台
+    </div>
+    <div style="display: flex; align-items: center; gap: 20px;">
+        <div style="font-size: 14px; color: #64748b;">系统状态: <span style="color: #10b981;">● 运行中</span></div>
+        <div style="width: 1px; height: 20px; background: #e2e8f0;"></div>
+        <div style="font-size: 14px; font-weight: 500;">
+            管理员: <span style="color: #3b82f6;">SuperAdmin</span>
+        </div>
+    </div>
 </div>

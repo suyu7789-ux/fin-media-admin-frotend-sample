@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>角色管理 - FIN-MEDIA 后台</title>
+    <style>
+        :root {
+            --admin-bg: #f4f7fa;
+            --accent-blue: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: var(--admin-bg);
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        .role-table {
+            width: 100%;
+            background: #fff;
+            border-radius: 12px;
+            border-collapse: collapse;
+            overflow: hidden;
+        }
+
+        .role-table th,
+        .role-table td {
+            padding: 15px 25px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .perm-tag {
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<script src="admin-common.js"></script>
+
+<body>
+    <div id="admin-layout-container"></div>
+    <div class="main-content">
+        <h2 style="margin-bottom:25px;">后台管理员权限管理</h2>
+        <table class="role-table">
+            <thead>
+                <tr style="background:#f8fafc;">
+                    <th>管理员账号</th>
+                    <th>角色</th>
+                    <th>拥有权限</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>admin_finance</td>
+                    <td>财务主管</td>
+                    <td><span class="perm-tag">财务对账</span><span class="perm-tag">提现审批</span></td>
+                    <td style="color:var(--accent-blue); cursor:pointer;">编辑</td>
+                </tr>
+                <tr>
+                    <td>editor_checker</td>
+                    <td>内容合规岗</td>
+                    <td><span class="perm-tag">内容审核</span><span class="perm-tag">敏感词管理</span></td>
+                    <td style="color:var(--accent-blue); cursor:pointer;">编辑</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

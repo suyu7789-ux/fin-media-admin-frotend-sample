@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>消息中心 - FIN-MEDIA 后台</title>
+    <style>
+        :root {
+            --admin-bg: #f4f7fa;
+            --accent-blue: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: var(--admin-bg);
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        .msg-form {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 800px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        textarea,
+        select,
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .btn-send {
+            background: #1e293b;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<script src="admin-common.js"></script>
+
+<body>
+    <div id="admin-layout-container"></div>
+    <div class="main-content">
+        <h2>系统消息推送</h2>
+        <div class="msg-form">
+            <label>发送对象</label>
+            <select>
+                <option>全站用户</option>
+                <option>仅限创作者</option>
+                <option>指定用户(输入UID)</option>
+            </select>
+            <label>消息标题</label>
+            <input type="text" placeholder="例如：关于系统升级的通知">
+            <label>消息正文</label>
+            <textarea rows="6" placeholder="输入推送内容..."></textarea>
+            <button class="btn-send" onclick="alert('推送指令已发出')">立即推送</button>
+        </div>
+    </div>
+</body>
+
+</html>

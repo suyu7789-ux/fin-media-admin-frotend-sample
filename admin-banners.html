@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>运营位管理 - FIN-MEDIA 后台</title>
+    <style>
+        :root {
+            --admin-bg: #f4f7fa;
+            --accent-blue: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: var(--admin-bg);
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        .op-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .banner-item {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            padding: 15px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .banner-img-preview {
+            width: 200px;
+            height: 100px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+
+        .btn-add {
+            background: var(--accent-blue);
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<script src="admin-common.js"></script>
+
+<body>
+    <div id="admin-layout-container"></div>
+    <div class="main-content">
+        <h2>前台运营位管理</h2>
+
+        <div class="op-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3>首页英雄位 (Banner)</h3>
+                <button class="btn-add">+ 新增轮播</button>
+            </div>
+            <div class="banner-item">
+                <div class="banner-img-preview">美联储议息图.jpg</div>
+                <input type="text" placeholder="跳转链接" value="article.html?id=102">
+                <button style="color:#ef4444; border:none; background:none; cursor:pointer;">删除</button>
+            </div>
+        </div>
+
+        <div class="op-card">
+            <h3>行情跑马灯展示品种</h3>
+            <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 15px;">
+                <label><input type="checkbox" checked> 台股加权指数</label>
+                <label><input type="checkbox" checked> 标普500指数</label>
+                <label><input type="checkbox" checked> BTC/USDT</label>
+                <label><input type="checkbox"> 国际黄金</label>
+            </div>
+            <button class="btn-add" style="margin-top:20px;">保存行情配置</button>
+        </div>
+    </div>
+</body>
+
+</html>

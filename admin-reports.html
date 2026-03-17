@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>深度报表 - FIN-MEDIA 后台</title>
+    <style>
+        :root {
+            --admin-bg: #f4f7fa;
+            --accent-blue: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: var(--admin-bg);
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .report-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            min-height: 350px;
+        }
+
+        .placeholder-chart {
+            width: 100%;
+            height: 250px;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<script src="admin-common.js"></script>
+
+<body>
+    <div id="admin-layout-container"></div>
+    <div class="main-content">
+        <h2 style="margin-bottom:25px;">平台深度业务报表</h2>
+        <div class="report-grid">
+            <div class="report-card">
+                <strong>付费研报转化率分析</strong>
+                <div class="placeholder-chart">[ Echarts 漏斗图：浏览-点击-支付 ]</div>
+            </div>
+            <div class="report-card">
+                <strong>创作者收益排行榜 (TOP 10)</strong>
+                <div class="placeholder-chart">[ 柱状图：作者名 vs 月收入 ]</div>
+            </div>
+            <div class="report-card">
+                <strong>用户搜索关键词云</strong>
+                <div class="placeholder-chart">[ 词云图：美联储、台积电、降息... ]</div>
+            </div>
+            <div class="report-card">
+                <strong>全站 Fin-Coin 存量与流通量</strong>
+                <div class="placeholder-chart">[ 面积图：每日余额总和趋势 ]</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
