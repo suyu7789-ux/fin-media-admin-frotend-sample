@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>运行概览 - FIN-MEDIA 后台</title>
+    <style>
+        :root {
+            --admin-bg: #f4f7fa;
+            --accent-blue: #3b82f6;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: var(--admin-bg);
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stat-val {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #1e293b;
+        }
+
+        .stat-trend {
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .trend-up {
+            color: #10b981;
+        }
+
+        .trend-down {
+            color: #ef4444;
+        }
+
+        .dashboard-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .chart-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .placeholder-img {
+            flex: 1;
+            border: 2px dashed #e2e8f0;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<script src="admin-common.js"></script>
+
+<body>
+    <div id="admin-layout-container"></div>
+
+    <div class="main-content">
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-label">今日流水 (Fin-Coin) <span>💰</span></div>
+                <div class="stat-val">24,580</div>
+                <div class="stat-trend trend-up">▲ 12.5% 较昨日</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">新增用户 <span>👤</span></div>
+                <div class="stat-val">128</div>
+                <div class="stat-trend trend-up">▲ 8.2% 较昨日</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">待审核内容 <span>⏳</span></div>
+                <div class="stat-val">15</div>
+                <div class="stat-trend" style="color:var(--text-muted)">需尽快处理</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">全站活跃度 (DAU) <span>🔥</span></div>
+                <div class="stat-val">3,842</div>
+                <div class="stat-trend trend-down">▼ 2.1% 较昨日</div>
+            </div>
+        </div>
+
+        <div class="dashboard-row">
+            <div class="chart-card">
+                <div style="font-weight: bold;">全站流量与交易趋势 (近30天)</div>
+                <div class="placeholder-img">[ 待接入 Echarts 动态趋势图表 ]</div>
+            </div>
+            <div class="chart-card">
+                <div style="font-weight: bold;">内容板块分布</div>
+                <div class="placeholder-img">[ 饼图：宏观 vs 股市 ]</div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

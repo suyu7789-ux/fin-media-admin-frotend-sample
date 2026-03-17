@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>资质审批 - FIN-MEDIA 后台</title>
+    <style>
+        :root {
+            --admin-bg: #f4f7fa;
+            --accent-blue: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: var(--admin-bg);
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        .audit-list {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .audit-item {
+            padding: 25px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: #cbd5e1;
+            border-radius: 50%;
+        }
+
+        .info-detail strong {
+            font-size: 16px;
+            color: #1e293b;
+        }
+
+        .info-detail p {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+            transition: 0.2s;
+        }
+
+        .btn-approve {
+            background: #10b981;
+            color: #fff;
+            border: none;
+        }
+
+        .btn-approve:hover {
+            background: #059669;
+        }
+
+        .btn-view {
+            background: #fff;
+            color: #64748b;
+        }
+    </style>
+</head>
+<script src="admin-common.js"></script>
+
+<body>
+    <div id="admin-layout-container"></div>
+
+    <div class="main-content">
+        <h2 style="margin-bottom: 25px;">创作者入驻申请 (待处理: 3)</h2>
+
+        <div class="audit-list">
+            <div class="audit-item">
+                <div class="user-info">
+                    <div class="user-avatar"></div>
+                    <div class="info-detail">
+                        <strong>交易员小张</strong>
+                        <p>擅长领域：个股深度研究 | 专业背景：前券商分析师</p>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-view" onclick="alert('查看证明材料：[从业资格证.jpg]')">查看材料</button>
+                    <button class="btn-approve" onclick="alert('已通过！用户将收到系统通知并开启创作者中心。')">通过审核</button>
+                    <button class="btn-action" style="color:#ef4444">拒绝</button>
+                </div>
+            </div>
+
+            <div class="audit-item">
+                <div class="user-info">
+                    <div class="user-avatar"></div>
+                    <div class="info-detail">
+                        <strong>宏观老兵</strong>
+                        <p>擅长领域：全球宏观策略 | 专业背景：20年投资经验</p>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button class="btn-view">查看材料</button>
+                    <button class="btn-approve">通过审核</button>
+                    <button class="btn-action" style="color:#ef4444">拒绝</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

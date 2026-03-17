@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>内容审核 - FIN-MEDIA 后台</title>
+    <style>
+        :root {
+            --admin-bg: #f4f7fa;
+            --accent-blue: #3b82f6;
+            --up-red: #ef4444;
+            --text-main: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: var(--admin-bg);
+            color: var(--text-main);
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        .audit-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .audit-table th {
+            background: #f8fafc;
+            padding: 18px;
+            text-align: left;
+            font-size: 14px;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .audit-table td {
+            padding: 18px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .tag-article {
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .tag-flash {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .btn-action {
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+        }
+
+        .btn-view {
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+            margin-right: 10px;
+        }
+
+        .btn-view:hover {
+            background: var(--accent-blue);
+            color: #fff;
+        }
+
+        .btn-pass {
+            color: #10b981;
+        }
+
+        .btn-reject {
+            color: var(--up-red);
+        }
+
+        /* --- 预览模态框样式 --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #fff;
+            width: 800px;
+            max-height: 85vh;
+            border-radius: 12px;
+            overflow-y: auto;
+            position: relative;
+            padding: 40px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #94a3b8;
+        }
+
+        .preview-body {
+            line-height: 1.8;
+            color: #334155;
+        }
+
+        .preview-body h1 {
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+    </style>
+</head>
+<script src="admin-common.js"></script>
+
+<body>
+    <div id="admin-layout-container"></div>
+
+    <div class="main-content">
+        <h2 style="margin-bottom: 25px;">待审核内容池</h2>
+
+        <table class="audit-table">
+            <thead>
+                <tr>
+                    <th>标题 / 摘要预览</th>
+                    <th>分类</th>
+                    <th>创作者</th>
+                    <th>提交时间</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div style="font-weight: bold;">美联储5月降息概率降至20%以下...</div>
+                        <p style="font-size: 12px; color: #94a3b8; margin-top: 4px;">由于非农数据超预期，互换市场重新定价...</p>
+                    </td>
+                    <td><span class="tag tag-article">深度研报</span></td>
+                    <td>宏观研究局</td>
+                    <td>2026-03-18 15:30</td>
+                    <td>
+                        <span class="btn-action btn-view" onclick="openPreview('article')">查看详情</span>
+                        <span class="btn-action btn-pass" onclick="confirmAction('通过')">通过</span>
+                        <span class="btn-action btn-reject" onclick="confirmAction('驳回')">驳回</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="previewModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closePreview()">&times;</span>
+            <div class="preview-body">
+                <div id="articleContent">
+                    <h1 id="previewTitle">加载中...</h1>
+                    <div
+                        style="color: #64748b; font-size: 14px; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid #e2e8f0;">
+                        作者：<span id="previewAuthor"></span> | 发布时间：2026-03-18
+                    </div>
+                    <div id="previewText">
+                        <p>这里是文章的正文预览内容。管理员需要在此核对是否存在违规词汇、虚假信息或诱导性理财建议...</p>
+                        <p>文章长度约为 1,200 字，包含 2 张行情趋势图。</p>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 15px;">
+                <button onclick="closePreview()"
+                    style="padding: 10px 20px; border-radius: 6px; border: 1px solid #e2e8f0; cursor: pointer;">关闭预览</button>
+                <button onclick="alert('已通过'); closePreview()"
+                    style="padding: 10px 20px; border-radius: 6px; background: #10b981; color: #fff; border: none; cursor: pointer;">直接通过</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPreview(type) {
+            document.getElementById('previewModal').style.display = 'flex';
+            document.getElementById('previewTitle').innerText = "美联储5月降息概率降至20%以下深度拆解";
+            document.getElementById('previewAuthor').innerText = "宏观研究局";
+        }
+
+        function closePreview() {
+            document.getElementById('previewModal').style.display = 'none';
+        }
+
+        function confirmAction(type) {
+            if (type === '通过') {
+                alert('审核已通过，内容将同步至前台首页。');
+            } else {
+                prompt('请输入驳回理由（用户将在消息中心收到该反馈）：');
+            }
+        }
+    </script>
+</body>
+
+</html>

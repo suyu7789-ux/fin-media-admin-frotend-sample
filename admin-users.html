@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>用户管理 - FIN-MEDIA 后台</title>
+    <style>
+        :root {
+            --admin-bg: #f4f7fa;
+            --accent-blue: #3b82f6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", sans-serif;
+        }
+
+        body {
+            background: var(--admin-bg);
+        }
+
+        .main-content {
+            margin-left: 240px;
+            padding: 30px;
+            margin-top: 60px;
+        }
+
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .user-table th {
+            background: #f8fafc;
+            padding: 15px;
+            text-align: left;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .user-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+        }
+
+        .status-badge {
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .status-active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-banned {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .action-link {
+            color: var(--accent-blue);
+            cursor: pointer;
+            font-size: 13px;
+            margin-right: 15px;
+        }
+
+        .action-link.danger {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<script src="admin-common.js"></script>
+
+<body>
+    <div id="admin-layout-container"></div>
+
+    <div class="main-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+            <h2>全站用户清单</h2>
+            <input type="text" placeholder="搜索 UID / 手机号 / 昵称"
+                style="padding: 10px 15px; border-radius: 6px; border: 1px solid #e2e8f0; width: 300px;">
+        </div>
+
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>UID</th>
+                    <th>用户昵称</th>
+                    <th>角色</th>
+                    <th>余额 (FC)</th>
+                    <th>状态</th>
+                    <th>注册日期</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>10245</td>
+                    <td>投资小浪花</td>
+                    <td>普通读者</td>
+                    <td>1,280.50</td>
+                    <td><span class="status-badge status-active">正常</span></td>
+                    <td>2025-10-20</td>
+                    <td>
+                        <span class="action-link">查看流水</span>
+                        <span class="action-link danger" onclick="confirm('确定要封禁该用户吗？')">封禁</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>10002</td>
+                    <td>宏观研究局</td>
+                    <td><span style="color: #F59E0B; font-weight: bold;">专栏作者</span></td>
+                    <td>45,000.00</td>
+                    <td><span class="status-badge status-active">正常</span></td>
+                    <td>2024-05-12</td>
+                    <td>
+                        <span class="action-link">权限管理</span>
+                        <span class="action-link danger">强制下线</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <title>管理后台 - FIN-MEDIA</title>
+    <style>
+        :root {
+            --admin-bg: #f4f7fa;
+            --sidebar-dark: #1e293b;
+            --accent-blue: #3b82f6;
+            --text-main: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "PingFang SC", sans-serif;
+        }
+
+        body {
+            display: flex;
+            background: var(--admin-bg);
+            color: var(--text-main);
+        }
+
+        /* 左侧导航 */
+        .admin-sidebar {
+            width: 240px;
+            background: var(--sidebar-dark);
+            height: 100vh;
+            color: #fff;
+            position: fixed;
+        }
+
+        .sidebar-brand {
+            padding: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-menu {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .admin-menu li {
+            padding: 15px 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .admin-menu li:hover,
+        .admin-menu li.active {
+            background: rgba(255, 255, 255, 0.1);
+            opacity: 1;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        /* 右侧内容 */
+        .admin-content {
+            flex: 1;
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: #fff;
+            padding: 20px 30px;
+            margin: -30px -30px 30px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* 数据卡片 */
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-val {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 5px;
+            color: #1e293b;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #94a3b8;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-sidebar">
+        <div class="sidebar-brand">FIN-MEDIA 后台</div>
+        <ul class="admin-menu">
+            <li class="active">📊 运行概览</li>
+            <li>📝 内容审核</li>
+            <li>💎 资质申请审核</li>
+            <li>👥 用户管理</li>
+            <li>💰 财务流水</li>
+            <li>⚙️ 全局配置</li>
+        </ul>
+    </div>
+
+    <div class="admin-content">
+        <div class="admin-header">
+            <h3>控制台概览</h3>
+            <div>管理员：SuperAdmin | <a href="index.html" style="color:var(--accent-blue);">退出</a></div>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-label">待审核文章</div>
+                <div class="stat-val">12</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">今日新增用户</div>
+                <div class="stat-val">156</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">今日充值总额</div>
+                <div class="stat-val">￥8,420.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">系统运行状态</div>
+                <div class="stat-val" style="color:#10b981;">正常</div>
+            </div>
+        </div>
+
+        <div style="background:#fff; padding:30px; border-radius:8px;">
+            <h4>系统公告设置</h4>
+            <textarea style="width:100%; margin-top:15px; padding:15px; border:1px solid #e2e8f0; height:100px;"
+                placeholder="在此输入展示给全站用户的系统通知..."></textarea>
+            <button
+                style="margin-top:15px; padding:10px 25px; background:var(--accent-blue); color:#fff; border:none; border-radius:4px; cursor:pointer;">发布公告</button>
+        </div>
+    </div>
+</body>
+
+</html>
